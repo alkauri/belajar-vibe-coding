@@ -1,6 +1,6 @@
 import { eq } from "drizzle-orm";
 import { db } from "../db";
-import { users } from "../db/schema";
+import { users, sessions } from "../db/schema";
 
 export interface RegisterUserPayload {
   name: string;
@@ -48,5 +48,72 @@ export async function registerUserService(
   return {
     success: true,
     data: "OK",
+  };
+}
+
+export interface LoginUserPayload {
+  email: string;
+  password: string;
+}
+
+export interface UserResponse {
+  id: number;
+  name: string;
+  email: string;
+}
+
+export type LoginUserResult =
+  | { success: true; data: { token: string; user: UserResponse } }
+  | { success: false; error: string; statusCode: number };
+
+export async function loginUserService(
+  payload: LoginUserPayload
+): Promise<LoginUserResult> {
+  const { email, password } = payload;
+
+  // 1. Find user by email
+  const foundUsers = await db
+    .select()
+    .from(users)
+    .where(eq(users.email, email))
+    .limit(1);
+
+  const user = foundUsers[0];
+
+  if (!user) {
+    return {
+      success: false,
+      error: "Email atau password salah",
+      statusCode: 400,
+    };
+  }
+
+  // 2. Verify password with Bun.password.verify
+  const isPasswordValid = await Bun.password.verify(password, user.password);
+  if (!isPasswordValid) {
+    return {
+      success: false,
+      error: "Email atau password salah",
+      statusCode: 400,
+    };
+  }
+
+  // 3. Generate token and create session
+  const token = crypto.randomUUID();
+  await db.insert(sessions).values({
+    token,
+    userId: user.id,
+  });
+
+  return {
+    success: true,
+    data: {
+      token,
+      user: {
+        id: user.id,
+        name: user.name,
+        email: user.email,
+      },
+    },
   };
 }
