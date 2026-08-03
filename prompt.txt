@@ -2,37 +2,26 @@ buatkan issue.md yang berisi perencanaan untuk nanti di implementasikan oleh jun
 
 Isi dari planning nya adalah sebagai berikut:
 
-buat tabel sessions:
-id integer auto increment
-token varchar 255 not null (isinya token uuid untuk user yang login)
-user_id integer (FK ke tabel users  )
-created_at timestamp default current_timestamp
+buatkan API untuk get user yang sedang login 
 
-buatkan API untuk login user
+Endpoint: GET /api/users/current
 
-Endpoint: POST /api/login
-
-Request Body:
-{
-    "email": "[EMAIL_ADDRESS]",
-    "password": "[PASSWORD]"
-}
+Headers:
+Authorization: Bearer <token> (token adalah token yang ada di table users)
 
 Response Body (Success):
 {
     "data": {
-        "token": "<token uuid>",
-        "user": {
-            "id": 1,
-            "name": "Eko",
-            "email": "[EMAIL_ADDRESS]"
-        }
-    }
+        "id": 1,
+        "name": "Eko",
+        "email": "eko@localhost",
+        created_at : "timestamp"
+    } 
 }
 
 Response Body (Error):
 {
-    "error": "Email atau password salah"
+    "error": "Unauthorized"
 }
 
 Stuktur Folder di dalam src
