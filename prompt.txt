@@ -2,22 +2,19 @@ buatkan issue.md yang berisi perencanaan untuk nanti di implementasikan oleh jun
 
 Isi dari planning nya adalah sebagai berikut:
 
-buatkan API untuk get user yang sedang login 
+buatkan API untuk logout user
 
-Endpoint: GET /api/users/current
+Endpoint: DELETE /api/users/logout
 
 Headers:
 Authorization: Bearer <token> (token adalah token yang ada di table users)
 
 Response Body (Success):
 {
-    "data": {
-        "id": 1,
-        "name": "Eko",
-        "email": "eko@localhost",
-        created_at : "timestamp"
-    } 
+    "data": "OK"
 }
+
+jikas suskes logout, maka data session dengan token tersebut dihapus dari table sessions    
 
 Response Body (Error):
 {
