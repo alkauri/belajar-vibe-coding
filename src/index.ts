@@ -1,9 +1,34 @@
 import { Elysia } from "elysia";
+import { swagger } from "@elysiajs/swagger";
 import { db } from "./db";
 import { users } from "./db/schema";
 import { usersRoute } from "./routes/users-route";
 
 const app = new Elysia()
+  .use(
+    swagger({
+      documentation: {
+        info: {
+          title: "Belajar Vibe Coding API",
+          description: "API Documentation for User Management and Authentication System",
+          version: "1.0.0",
+        },
+        tags: [
+          { name: "Users", description: "Authentication and User Management Endpoints" },
+        ],
+        components: {
+          securitySchemes: {
+            bearerAuth: {
+              type: "http",
+              scheme: "bearer",
+              bearerFormat: "UUID",
+              description: "Masukkan token sesi yang didapatkan dari API Login",
+            },
+          },
+        },
+      },
+    })
+  )
   .get("/", () => ({
     status: "ok",
     message: "Elysia server is running",
