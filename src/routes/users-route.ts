@@ -2,6 +2,7 @@ import { Elysia, t } from "elysia";
 import {
   registerUserService,
   loginUserService,
+  getCurrentUserService,
 } from "../services/users-service";
 
 export const usersRoute = new Elysia({ prefix: "/api" })
@@ -74,4 +75,28 @@ export const usersRoute = new Elysia({ prefix: "/api" })
         password: t.String(),
       }),
     }
-  );
+  )
+  .get("/users/current", async ({ headers, set }) => {
+    const authorization = headers["authorization"];
+
+    if (!authorization || !authorization.startsWith("Bearer ")) {
+      set.status = 401;
+      return {
+        error: "Unauthorized",
+      };
+    }
+
+    const token = authorization.slice(7).trim();
+    const result = await getCurrentUserService(token);
+
+    if (!result.success) {
+      set.status = result.statusCode;
+      return {
+        error: result.error,
+      };
+    }
+
+    return {
+      data: result.data,
+    };
+  });

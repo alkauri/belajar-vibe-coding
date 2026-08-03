@@ -117,3 +117,58 @@ export async function loginUserService(
     },
   };
 }
+
+export interface CurrentUserResponse {
+  id: number;
+  name: string;
+  email: string;
+  created_at: Date | string;
+}
+
+export type GetCurrentUserResult =
+  | { success: true; data: CurrentUserResponse }
+  | { success: false; error: string; statusCode: number };
+
+export async function getCurrentUserService(
+  token: string
+): Promise<GetCurrentUserResult> {
+  if (!token) {
+    return {
+      success: false,
+      error: "Unauthorized",
+      statusCode: 401,
+    };
+  }
+
+  const result = await db
+    .select({
+      id: users.id,
+      name: users.name,
+      email: users.email,
+      createdAt: users.createdAt,
+    })
+    .from(sessions)
+    .innerJoin(users, eq(sessions.userId, users.id))
+    .where(eq(sessions.token, token))
+    .limit(1);
+
+  const currentUser = result[0];
+
+  if (!currentUser) {
+    return {
+      success: false,
+      error: "Unauthorized",
+      statusCode: 401,
+    };
+  }
+
+  return {
+    success: true,
+    data: {
+      id: currentUser.id,
+      name: currentUser.name,
+      email: currentUser.email,
+      created_at: currentUser.createdAt,
+    },
+  };
+}
