@@ -172,3 +172,42 @@ export async function getCurrentUserService(
     },
   };
 }
+
+export type LogoutUserResult =
+  | { success: true; data: string }
+  | { success: false; error: string; statusCode: number };
+
+export async function logoutUserService(
+  token: string
+): Promise<LogoutUserResult> {
+  if (!token) {
+    return {
+      success: false,
+      error: "Unauthorized",
+      statusCode: 401,
+    };
+  }
+
+  // Check if session exists
+  const existingSessions = await db
+    .select()
+    .from(sessions)
+    .where(eq(sessions.token, token))
+    .limit(1);
+
+  if (existingSessions.length === 0) {
+    return {
+      success: false,
+      error: "Unauthorized",
+      statusCode: 401,
+    };
+  }
+
+  // Delete session
+  await db.delete(sessions).where(eq(sessions.token, token));
+
+  return {
+    success: true,
+    data: "OK",
+  };
+}
