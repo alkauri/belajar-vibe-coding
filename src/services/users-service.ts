@@ -12,6 +12,14 @@ export type RegisterUserResult =
   | { success: true; data: string }
   | { success: false; error: string; statusCode: number };
 
+/**
+ * Mendaftarkan (registrasi) pengguna baru ke dalam database.
+ * Fungsi ini akan mengecek ketersediaan email, melakukan hashing password menggunakan bcrypt,
+ * dan menyimpan data pengguna baru jika valid.
+ * 
+ * @param payload Data pendaftaran (name, email, password)
+ * @returns Status berhasil atau gagal beserta pesan error jika email sudah terdaftar
+ */
 export async function registerUserService(
   payload: RegisterUserPayload
 ): Promise<RegisterUserResult> {
@@ -66,6 +74,14 @@ export type LoginUserResult =
   | { success: true; data: { token: string; user: UserResponse } }
   | { success: false; error: string; statusCode: number };
 
+/**
+ * Melakukan proses login pengguna.
+ * Fungsi ini memvalidasi email, memverifikasi password, dan men-generate session token baru.
+ * Token sesi kemudian disimpan ke database dan dikembalikan kepada client.
+ * 
+ * @param payload Data login (email, password)
+ * @returns Data token sesi beserta informasi pengguna jika berhasil, atau pesan error HTTP 400 jika gagal
+ */
 export async function loginUserService(
   payload: LoginUserPayload
 ): Promise<LoginUserResult> {
@@ -129,6 +145,13 @@ export type GetCurrentUserResult =
   | { success: true; data: CurrentUserResponse }
   | { success: false; error: string; statusCode: number };
 
+/**
+ * Mengambil data profil pengguna yang saat ini sedang login berdasarkan token sesi.
+ * Melakukan verifikasi token dengan mencocokkannya ke database dan mengembalikan detail user.
+ * 
+ * @param token Bearer token sesi yang dikirim oleh client
+ * @returns Profil pengguna atau pesan error Unauthorized jika token tidak valid/tidak ditemukan
+ */
 export async function getCurrentUserService(
   token: string
 ): Promise<GetCurrentUserResult> {
@@ -177,6 +200,13 @@ export type LogoutUserResult =
   | { success: true; data: string }
   | { success: false; error: string; statusCode: number };
 
+/**
+ * Melakukan logout dengan menghapus token sesi yang bersangkutan dari database.
+ * Setelah proses ini berhasil, token tersebut tidak bisa digunakan lagi untuk mengakses resource.
+ * 
+ * @param token Bearer token sesi yang ingin dihapus
+ * @returns Status OK jika berhasil, atau Unauthorized jika token tidak ditemukan
+ */
 export async function logoutUserService(
   token: string
 ): Promise<LogoutUserResult> {
