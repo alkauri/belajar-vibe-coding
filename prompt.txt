@@ -2,11 +2,6 @@ buatkan issue.md yang berisi perencanaan untuk nanti di implementasikan oleh jun
 
 Isi dari planning nya adalah sebagai berikut:
 
-Buatkan unit test untuk semua API yang tersedia
-simpan di folder tests, menggunakan bun test
+saya mau tambahkan fitur swagger di project ini. Agar user lain yang mau menggunakan API di app ini lebih mudah tinggal membuka swagger nya..
 
-setiap skenario, hapus datanya terlebih 
-dahulu agar konsisten
-
-buat skenario test per API selengkap mungkin
-Jangan buatkan terlalu detail instruksi unit testnya. Buatkan saja skenario apa yang harus di test, biarkan nanti yang implementasi detail skenario nya adalah junior programmer atau model yang lebih murah
+buatkan tahapan untuk menambahkan swagger di project ini, agar junior programmer atau model yang lebih murah bisa mengimplementasikannya dengan lebih mudah.

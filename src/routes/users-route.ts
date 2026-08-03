@@ -30,6 +30,11 @@ export const usersRoute = new Elysia({ prefix: "/api" })
         email: t.String({ maxLength: 255, format: "email" }),
         password: t.String({ maxLength: 255 }),
       }),
+      detail: {
+        tags: ["Users"],
+        summary: "Register new user",
+        description: "Mendaftarkan akun pengguna baru ke dalam sistem.",
+      },
     }
   )
   .post(
@@ -53,6 +58,11 @@ export const usersRoute = new Elysia({ prefix: "/api" })
         email: t.String({ maxLength: 255, format: "email" }),
         password: t.String({ maxLength: 255 }),
       }),
+      detail: {
+        tags: ["Users"],
+        summary: "User login",
+        description: "Melakukan login pengguna dan mendapatkan token akses sesi.",
+      },
     }
   )
   .post(
@@ -76,74 +86,109 @@ export const usersRoute = new Elysia({ prefix: "/api" })
         email: t.String({ maxLength: 255, format: "email" }),
         password: t.String({ maxLength: 255 }),
       }),
+      detail: {
+        tags: ["Users"],
+        summary: "User login (Alias)",
+        description: "Endpoint alias untuk login pengguna.",
+      },
     }
   )
-  .get("/users/current", async ({ headers, set }) => {
-    const token = getBearerToken(headers);
+  .get(
+    "/users/current",
+    async ({ headers, set }) => {
+      const token = getBearerToken(headers);
 
-    if (!token) {
-      set.status = 401;
+      if (!token) {
+        set.status = 401;
+        return {
+          error: "Unauthorized",
+        };
+      }
+
+      const result = await getCurrentUserService(token);
+
+      if (!result.success) {
+        set.status = result.statusCode;
+        return {
+          error: result.error,
+        };
+      }
+
       return {
-        error: "Unauthorized",
+        data: result.data,
       };
+    },
+    {
+      detail: {
+        tags: ["Users"],
+        summary: "Get current user profile",
+        description: "Mengambil data informasi profil pengguna yang sedang login berdasarkan Bearer token.",
+      },
     }
+  )
+  .delete(
+    "/users/logout",
+    async ({ headers, set }) => {
+      const token = getBearerToken(headers);
 
-    const result = await getCurrentUserService(token);
+      if (!token) {
+        set.status = 401;
+        return {
+          error: "Unauthorized",
+        };
+      }
 
-    if (!result.success) {
-      set.status = result.statusCode;
+      const result = await logoutUserService(token);
+
+      if (!result.success) {
+        set.status = result.statusCode;
+        return {
+          error: result.error,
+        };
+      }
+
       return {
-        error: result.error,
+        data: result.data,
       };
+    },
+    {
+      detail: {
+        tags: ["Users"],
+        summary: "User logout",
+        description: "Menghapus token sesi pengguna saat ini.",
+      },
     }
+  )
+  .delete(
+    "/logout",
+    async ({ headers, set }) => {
+      const token = getBearerToken(headers);
 
-    return {
-      data: result.data,
-    };
-  })
-  .delete("/users/logout", async ({ headers, set }) => {
-    const token = getBearerToken(headers);
+      if (!token) {
+        set.status = 401;
+        return {
+          error: "Unauthorized",
+        };
+      }
 
-    if (!token) {
-      set.status = 401;
+      const result = await logoutUserService(token);
+
+      if (!result.success) {
+        set.status = result.statusCode;
+        return {
+          error: result.error,
+        };
+      }
+
       return {
-        error: "Unauthorized",
+        data: result.data,
       };
+    },
+    {
+      detail: {
+        tags: ["Users"],
+        summary: "User logout (Alias)",
+        description: "Endpoint alias untuk logout pengguna.",
+      },
     }
-
-    const result = await logoutUserService(token);
-
-    if (!result.success) {
-      set.status = result.statusCode;
-      return {
-        error: result.error,
-      };
-    }
-
-    return {
-      data: result.data,
-    };
-  })
-  .delete("/logout", async ({ headers, set }) => {
-    const token = getBearerToken(headers);
-
-    if (!token) {
-      set.status = 401;
-      return {
-        error: "Unauthorized",
-      };
-    }
-
-    const result = await logoutUserService(token);
-
-    if (!result.success) {
-      set.status = result.statusCode;
-      return {
-        error: result.error,
-      };
-    }
-
-    return {
-      data: result.data,
-    };
-  });
+  );
