@@ -1,27 +1,77 @@
 import { Elysia, t } from "elysia";
-import { registerUserService } from "../services/users-service";
+import {
+  registerUserService,
+  loginUserService,
+} from "../services/users-service";
 
-export const usersRoute = new Elysia({ prefix: "/api" }).post(
-  "/",
-  async ({ body, set }) => {
-    const result = await registerUserService(body);
+export const usersRoute = new Elysia({ prefix: "/api" })
+  .post(
+    "/",
+    async ({ body, set }) => {
+      const result = await registerUserService(body);
 
-    if (!result.success) {
-      set.status = result.statusCode;
+      if (!result.success) {
+        set.status = result.statusCode;
+        return {
+          error: result.error,
+        };
+      }
+
       return {
-        error: result.error,
+        data: result.data,
       };
+    },
+    {
+      body: t.Object({
+        name: t.String(),
+        email: t.String(),
+        password: t.String(),
+      }),
     }
+  )
+  .post(
+    "/users/login",
+    async ({ body, set }) => {
+      const result = await loginUserService(body);
 
-    return {
-      data: result.data,
-    };
-  },
-  {
-    body: t.Object({
-      name: t.String(),
-      email: t.String(),
-      password: t.String(),
-    }),
-  }
-);
+      if (!result.success) {
+        set.status = result.statusCode;
+        return {
+          error: result.error,
+        };
+      }
+
+      return {
+        data: result.data,
+      };
+    },
+    {
+      body: t.Object({
+        email: t.String(),
+        password: t.String(),
+      }),
+    }
+  )
+  .post(
+    "/login",
+    async ({ body, set }) => {
+      const result = await loginUserService(body);
+
+      if (!result.success) {
+        set.status = result.statusCode;
+        return {
+          error: result.error,
+        };
+      }
+
+      return {
+        data: result.data,
+      };
+    },
+    {
+      body: t.Object({
+        email: t.String(),
+        password: t.String(),
+      }),
+    }
+  );

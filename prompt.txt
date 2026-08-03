@@ -2,31 +2,37 @@ buatkan issue.md yang berisi perencanaan untuk nanti di implementasikan oleh jun
 
 Isi dari planning nya adalah sebagai berikut:
 
-buat tabel users:
+buat tabel sessions:
 id integer auto increment
-name varchar 255 not null
-email varchar 255 not null
-password varchar 255 not null (password merupakan
-hash dari bcrypt)
+token varchar 255 not null (isinya token uuid untuk user yang login)
+user_id integer (FK ke tabel users  )
 created_at timestamp default current_timestamp
 
-buatkan API untuk registrasi user baru
+buatkan API untuk login user
 
-Endpoint: POST /api/
+Endpoint: POST /api/login
 
 Request Body:
 {
-    "name":"Eko",
-    "email":"eko@locahost",
-    "password":"rahasia"
+    "email": "[EMAIL_ADDRESS]",
+    "password": "[PASSWORD]"
 }
-Response Body (Succees):
+
+Response Body (Success):
 {
-    "data":"OK"
+    "data": {
+        "token": "<token uuid>",
+        "user": {
+            "id": 1,
+            "name": "Eko",
+            "email": "[EMAIL_ADDRESS]"
+        }
+    }
 }
+
 Response Body (Error):
 {
-    "error": "Email sudah terdaftar"
+    "error": "Email atau password salah"
 }
 
 Stuktur Folder di dalam src
