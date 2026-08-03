@@ -188,23 +188,16 @@ export async function logoutUserService(
     };
   }
 
-  // Check if session exists
-  const existingSessions = await db
-    .select()
-    .from(sessions)
-    .where(eq(sessions.token, token))
-    .limit(1);
+  // Directly delete session and check if any row was affected
+  const [result] = await db.delete(sessions).where(eq(sessions.token, token));
 
-  if (existingSessions.length === 0) {
+  if (!result || result.affectedRows === 0) {
     return {
       success: false,
       error: "Unauthorized",
       statusCode: 401,
     };
   }
-
-  // Delete session
-  await db.delete(sessions).where(eq(sessions.token, token));
 
   return {
     success: true,
