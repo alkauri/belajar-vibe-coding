@@ -2,31 +2,11 @@ buatkan issue.md yang berisi perencanaan untuk nanti di implementasikan oleh jun
 
 Isi dari planning nya adalah sebagai berikut:
 
-buatkan API untuk logout user
+Buatkan unit test untuk semua API yang tersedia
+simpan di folder tests, menggunakan bun test
 
-Endpoint: DELETE /api/users/logout
+setiap skenario, hapus datanya terlebih 
+dahulu agar konsisten
 
-Headers:
-Authorization: Bearer <token> (token adalah token yang ada di table users)
-
-Response Body (Success):
-{
-    "data": "OK"
-}
-
-jikas suskes logout, maka data session dengan token tersebut dihapus dari table sessions    
-
-Response Body (Error):
-{
-    "error": "Unauthorized"
-}
-
-Stuktur Folder di dalam src
-- routes : ini berisi routing elysia js
-- services : ini berisi logic bisnis aplikasi
-
-Struktur file
-- routes: menggunakan format misal users-route.ts
-- services: menggunakan format misal users-service.ts
-
-Jelaskan tahapan-tahapan yang harus dilakukan untuk mengimplementasikan fitur ini, anggap nanti yang mengimplementasikan adalah junior programmer atau model AI yang lebih murah
+buat skenario test per API selengkap mungkin
+Jangan buatkan terlalu detail instruksi unit testnya. Buatkan saja skenario apa yang harus di test, biarkan nanti yang implementasi detail skenario nya adalah junior programmer atau model yang lebih murah
