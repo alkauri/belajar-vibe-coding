@@ -1,5 +1,7 @@
 # Belajar Vibe Coding
 
+> *Note: This repository is enhanced with OpenCode AI agent.*
+
 Aplikasi ini adalah sebuah RESTful API sederhana yang mengimplementasikan fitur autentikasi pengguna (Registrasi, Login, Get Current User, dan Logout). Aplikasi ini dibangun dengan tujuan pembelajaran (*vibe coding*) menggunakan runtime Bun yang sangat cepat.
 
 ## Technology Stack & Library
